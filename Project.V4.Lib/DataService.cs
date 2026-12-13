@@ -2,6 +2,9 @@
 {
     public class DataService
     {
-
+        public int CountBooks(string[] books)
+        {
+            return books.Length;
+        }
     }
 }

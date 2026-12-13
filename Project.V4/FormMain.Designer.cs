@@ -29,17 +29,21 @@
         private void InitializeComponent()
         {
             dataGridViewBooks_MSV = new DataGridView();
-            textBoxTitle_MSV = new TextBox();
             columnTitle_MSV = new DataGridViewTextBoxColumn();
             columnAuthor_MSV = new DataGridViewTextBoxColumn();
             columnYear_MSV = new DataGridViewTextBoxColumn();
+            textBoxTitle_MSV = new TextBox();
             textBoxAuthor_MSV = new TextBox();
-            this.textBoxYear_MSV = new TextBox();
+            textBoxYear_MSV = new TextBox();
             labelTitle_MSV = new Label();
             labelAuthor_MSV = new Label();
             labelYear_MSV = new Label();
             groupBox1 = new GroupBox();
             buttonAddBook_MSV = new Button();
+            buttonSaveBooks_MSV = new Button();
+            saveFileDialogBooks_MSV = new SaveFileDialog();
+            buttonLoadBooks_MSV = new Button();
+            openFileDialogBooks_MSV = new OpenFileDialog();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             SuspendLayout();
@@ -48,18 +52,11 @@
             // 
             dataGridViewBooks_MSV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewBooks_MSV.Columns.AddRange(new DataGridViewColumn[] { columnTitle_MSV, columnAuthor_MSV, columnYear_MSV });
-            dataGridViewBooks_MSV.Location = new Point(11, 159);
+            dataGridViewBooks_MSV.Location = new Point(18, 179);
             dataGridViewBooks_MSV.Name = "dataGridViewBooks_MSV";
-            dataGridViewBooks_MSV.Size = new Size(777, 232);
+            dataGridViewBooks_MSV.Size = new Size(349, 232);
             dataGridViewBooks_MSV.TabIndex = 0;
             dataGridViewBooks_MSV.CellContentClick += dataGridViewBooks_MSV_CellContentClick_1;
-            // 
-            // textBoxTitle_MSV
-            // 
-            textBoxTitle_MSV.Location = new Point(6, 52);
-            textBoxTitle_MSV.Name = "textBoxTitle_MSV";
-            textBoxTitle_MSV.Size = new Size(100, 23);
-            textBoxTitle_MSV.TabIndex = 1;
             // 
             // columnTitle_MSV
             // 
@@ -76,6 +73,13 @@
             columnYear_MSV.HeaderText = "Год";
             columnYear_MSV.Name = "columnYear_MSV";
             // 
+            // textBoxTitle_MSV
+            // 
+            textBoxTitle_MSV.Location = new Point(6, 52);
+            textBoxTitle_MSV.Name = "textBoxTitle_MSV";
+            textBoxTitle_MSV.Size = new Size(100, 23);
+            textBoxTitle_MSV.TabIndex = 1;
+            // 
             // textBoxAuthor_MSV
             // 
             textBoxAuthor_MSV.Location = new Point(144, 52);
@@ -85,10 +89,10 @@
             // 
             // textBoxYear_MSV
             // 
-            this.textBoxYear_MSV.Location = new Point(280, 52);
-            this.textBoxYear_MSV.Name = "textBoxYear_MSV";
-            this.textBoxYear_MSV.Size = new Size(100, 23);
-            this.textBoxYear_MSV.TabIndex = 3;
+            textBoxYear_MSV.Location = new Point(280, 52);
+            textBoxYear_MSV.Name = "textBoxYear_MSV";
+            textBoxYear_MSV.Size = new Size(100, 23);
+            textBoxYear_MSV.TabIndex = 3;
             // 
             // labelTitle_MSV
             // 
@@ -123,7 +127,7 @@
             groupBox1.Controls.Add(labelTitle_MSV);
             groupBox1.Controls.Add(labelYear_MSV);
             groupBox1.Controls.Add(textBoxTitle_MSV);
-            groupBox1.Controls.Add(this.textBoxYear_MSV);
+            groupBox1.Controls.Add(textBoxYear_MSV);
             groupBox1.Controls.Add(labelAuthor_MSV);
             groupBox1.Controls.Add(textBoxAuthor_MSV);
             groupBox1.Location = new Point(12, 12);
@@ -135,19 +139,49 @@
             // 
             // buttonAddBook_MSV
             // 
-            buttonAddBook_MSV.Location = new Point(21, 96);
+            buttonAddBook_MSV.Location = new Point(6, 96);
             buttonAddBook_MSV.Name = "buttonAddBook_MSV";
-            buttonAddBook_MSV.Size = new Size(75, 23);
+            buttonAddBook_MSV.Size = new Size(103, 23);
             buttonAddBook_MSV.TabIndex = 7;
             buttonAddBook_MSV.Text = "Добавить";
             buttonAddBook_MSV.UseVisualStyleBackColor = true;
             buttonAddBook_MSV.Click += buttonAddBook_MSV_Click;
+            // 
+            // buttonSaveBooks_MSV
+            // 
+            buttonSaveBooks_MSV.Location = new Point(282, 141);
+            buttonSaveBooks_MSV.Name = "buttonSaveBooks_MSV";
+            buttonSaveBooks_MSV.Size = new Size(110, 23);
+            buttonSaveBooks_MSV.TabIndex = 8;
+            buttonSaveBooks_MSV.Text = "Сохранить";
+            buttonSaveBooks_MSV.UseVisualStyleBackColor = true;
+            buttonSaveBooks_MSV.Click += buttonSaveBooks_MSV_Click;
+            // 
+            // saveFileDialogBooks_MSV
+            // 
+            saveFileDialogBooks_MSV.Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*";
+            // 
+            // buttonLoadBooks_MSV
+            // 
+            buttonLoadBooks_MSV.Location = new Point(181, 141);
+            buttonLoadBooks_MSV.Name = "buttonLoadBooks_MSV";
+            buttonLoadBooks_MSV.Size = new Size(75, 23);
+            buttonLoadBooks_MSV.TabIndex = 9;
+            buttonLoadBooks_MSV.Text = "Загрузить";
+            buttonLoadBooks_MSV.UseVisualStyleBackColor = true;
+            buttonLoadBooks_MSV.Click += buttonLoadBooks_MSV_Click;
+            // 
+            // openFileDialogBooks_MSV
+            // 
+            openFileDialogBooks_MSV.FileName = "openFileDialog1";
             // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(buttonLoadBooks_MSV);
+            Controls.Add(buttonSaveBooks_MSV);
             Controls.Add(groupBox1);
             Controls.Add(dataGridViewBooks_MSV);
             Name = "formMain_MSV";
@@ -174,5 +208,9 @@
         private Label labelYear_MSV;
         private GroupBox groupBox1;
         private Button buttonAddBook_MSV;
+        private Button buttonSaveBooks_MSV;
+        private SaveFileDialog saveFileDialogBooks_MSV;
+        private Button buttonLoadBooks_MSV;
+        private OpenFileDialog openFileDialogBooks_MSV;
     }
 }

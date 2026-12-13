@@ -26,5 +26,35 @@ namespace Project.V4
         {
             dataGridViewBooks_MSV.Rows.Add(textBoxTitle_MSV.Text, textBoxAuthor_MSV.Text, textBoxYear_MSV.Text);
         }
+
+        private void buttonSaveBooks_MSV_Click(object sender, EventArgs e)
+        {
+            if (saveFileDialogBooks_MSV.ShowDialog() == DialogResult.OK)
+            {
+                string[] books = new string[dataGridViewBooks_MSV.Rows.Count - 1];
+                for (int i = 0; i < books.Length; i++)
+                {
+                    books[i] =
+                        System.Convert.ToString(dataGridViewBooks_MSV.Rows[i].Cells[0].Value) + ";" +
+                        System.Convert.ToString(dataGridViewBooks_MSV.Rows[i].Cells[1].Value) + ";" +
+                        System.Convert.ToString(dataGridViewBooks_MSV.Rows[i].Cells[2].Value);
+                }
+                System.IO.File.WriteAllLines(saveFileDialogBooks_MSV.FileName, books, System.Text.Encoding.UTF8);
+            }
+        }
+
+        private void buttonLoadBooks_MSV_Click(object sender, EventArgs e)
+        {
+            if (openFileDialogBooks_MSV.ShowDialog() == DialogResult.OK)
+            {
+                string[] books = System.IO.File.ReadAllLines(openFileDialogBooks_MSV.FileName,System.Text.Encoding.UTF8);
+                dataGridViewBooks_MSV.Rows.Clear();
+                for (int i = 0; i < books.Length; i++)
+                {
+                    string[] parts = books[i].Split(';');
+                    dataGridViewBooks_MSV.Rows.Add(parts[0], parts[1], parts[2]);
+                }
+            }
+        }       
     }
 }

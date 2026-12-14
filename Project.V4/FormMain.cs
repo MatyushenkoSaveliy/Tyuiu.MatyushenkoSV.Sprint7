@@ -69,5 +69,25 @@ namespace Project.V4
                 }
             }
         }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void menuItemExit_MSV_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void menuItemLoadBooks_MSV_Click(object sender, EventArgs e)
+        {
+            buttonLoadBooks_MSV_Click(sender, e);
+        }
+
+        private void menuItemSaveBooks_MSV_Click(object sender, EventArgs e)
+        {
+            buttonSaveBooks_MSV_Click(sender, e);
+        }
     }
 }

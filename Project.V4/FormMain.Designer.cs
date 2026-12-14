@@ -46,15 +46,21 @@
             openFileDialogBooks_MSV = new OpenFileDialog();
             textBoxSearch_MSV = new TextBox();
             label1 = new Label();
+            menuStripMain_MSV = new MenuStrip();
+            menuItemFile_MSV = new ToolStripMenuItem();
+            menuItemLoadBooks_MSV = new ToolStripMenuItem();
+            menuItemSaveBooks_MSV = new ToolStripMenuItem();
+            menuItemExit_MSV = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
+            menuStripMain_MSV.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewBooks_MSV
             // 
             dataGridViewBooks_MSV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewBooks_MSV.Columns.AddRange(new DataGridViewColumn[] { columnTitle_MSV, columnAuthor_MSV, columnYear_MSV });
-            dataGridViewBooks_MSV.Location = new Point(18, 206);
+            dataGridViewBooks_MSV.Location = new Point(18, 359);
             dataGridViewBooks_MSV.Name = "dataGridViewBooks_MSV";
             dataGridViewBooks_MSV.Size = new Size(349, 232);
             dataGridViewBooks_MSV.TabIndex = 0;
@@ -132,12 +138,13 @@
             groupBox1.Controls.Add(textBoxYear_MSV);
             groupBox1.Controls.Add(labelAuthor_MSV);
             groupBox1.Controls.Add(textBoxAuthor_MSV);
-            groupBox1.Location = new Point(12, 12);
+            groupBox1.Location = new Point(12, 154);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(400, 123);
             groupBox1.TabIndex = 7;
             groupBox1.TabStop = false;
             groupBox1.Text = "Добавить книгу";
+            groupBox1.Enter += groupBox1_Enter;
             // 
             // buttonAddBook_MSV
             // 
@@ -151,7 +158,7 @@
             // 
             // buttonSaveBooks_MSV
             // 
-            buttonSaveBooks_MSV.Location = new Point(282, 141);
+            buttonSaveBooks_MSV.Location = new Point(257, 283);
             buttonSaveBooks_MSV.Name = "buttonSaveBooks_MSV";
             buttonSaveBooks_MSV.Size = new Size(110, 23);
             buttonSaveBooks_MSV.TabIndex = 8;
@@ -165,7 +172,7 @@
             // 
             // buttonLoadBooks_MSV
             // 
-            buttonLoadBooks_MSV.Location = new Point(181, 141);
+            buttonLoadBooks_MSV.Location = new Point(168, 283);
             buttonLoadBooks_MSV.Name = "buttonLoadBooks_MSV";
             buttonLoadBooks_MSV.Size = new Size(75, 23);
             buttonLoadBooks_MSV.TabIndex = 9;
@@ -179,7 +186,7 @@
             // 
             // textBoxSearch_MSV
             // 
-            textBoxSearch_MSV.Location = new Point(18, 177);
+            textBoxSearch_MSV.Location = new Point(18, 319);
             textBoxSearch_MSV.Name = "textBoxSearch_MSV";
             textBoxSearch_MSV.Size = new Size(116, 23);
             textBoxSearch_MSV.TabIndex = 10;
@@ -188,28 +195,69 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(18, 159);
+            label1.Location = new Point(18, 291);
             label1.Name = "label1";
             label1.Size = new Size(116, 15);
             label1.TabIndex = 11;
             label1.Text = "Поиск по названию";
             // 
+            // menuStripMain_MSV
+            // 
+            menuStripMain_MSV.Items.AddRange(new ToolStripItem[] { menuItemFile_MSV });
+            menuStripMain_MSV.Location = new Point(0, 0);
+            menuStripMain_MSV.Name = "menuStripMain_MSV";
+            menuStripMain_MSV.Size = new Size(800, 24);
+            menuStripMain_MSV.TabIndex = 12;
+            menuStripMain_MSV.Text = "menuStrip1";
+            // 
+            // menuItemFile_MSV
+            // 
+            menuItemFile_MSV.DropDownItems.AddRange(new ToolStripItem[] { menuItemLoadBooks_MSV, menuItemSaveBooks_MSV, menuItemExit_MSV });
+            menuItemFile_MSV.Name = "menuItemFile_MSV";
+            menuItemFile_MSV.Size = new Size(48, 20);
+            menuItemFile_MSV.Text = "Файл";
+            // 
+            // menuItemLoadBooks_MSV
+            // 
+            menuItemLoadBooks_MSV.Name = "menuItemLoadBooks_MSV";
+            menuItemLoadBooks_MSV.Size = new Size(180, 22);
+            menuItemLoadBooks_MSV.Text = "Загрузить CSV";
+            menuItemLoadBooks_MSV.Click += menuItemLoadBooks_MSV_Click;
+            // 
+            // menuItemSaveBooks_MSV
+            // 
+            menuItemSaveBooks_MSV.Name = "menuItemSaveBooks_MSV";
+            menuItemSaveBooks_MSV.Size = new Size(180, 22);
+            menuItemSaveBooks_MSV.Text = "Сохранить CSV";
+            menuItemSaveBooks_MSV.Click += menuItemSaveBooks_MSV_Click;
+            // 
+            // menuItemExit_MSV
+            // 
+            menuItemExit_MSV.Name = "menuItemExit_MSV";
+            menuItemExit_MSV.Size = new Size(180, 22);
+            menuItemExit_MSV.Text = "Выход";
+            menuItemExit_MSV.Click += menuItemExit_MSV_Click;
+            // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(800, 620);
             Controls.Add(label1);
             Controls.Add(textBoxSearch_MSV);
             Controls.Add(buttonLoadBooks_MSV);
             Controls.Add(buttonSaveBooks_MSV);
             Controls.Add(groupBox1);
             Controls.Add(dataGridViewBooks_MSV);
+            Controls.Add(menuStripMain_MSV);
+            MainMenuStrip = menuStripMain_MSV;
             Name = "formMain_MSV";
             Text = "Библиотека";
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            menuStripMain_MSV.ResumeLayout(false);
+            menuStripMain_MSV.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -236,5 +284,10 @@
         private OpenFileDialog openFileDialogBooks_MSV;
         private TextBox textBoxSearch_MSV;
         private Label label1;
+        private MenuStrip menuStripMain_MSV;
+        private ToolStripMenuItem menuItemFile_MSV;
+        private ToolStripMenuItem menuItemLoadBooks_MSV;
+        private ToolStripMenuItem menuItemSaveBooks_MSV;
+        private ToolStripMenuItem menuItemExit_MSV;
     }
 }

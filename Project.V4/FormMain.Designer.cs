@@ -51,6 +51,9 @@
             menuItemLoadBooks_MSV = new ToolStripMenuItem();
             menuItemSaveBooks_MSV = new ToolStripMenuItem();
             menuItemExit_MSV = new ToolStripMenuItem();
+            menuItemHelp_MSV = new ToolStripMenuItem();
+            menuItemAbout_MSV = new ToolStripMenuItem();
+            menuItemUserGuide_MSV = new ToolStripMenuItem();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             menuStripMain_MSV.SuspendLayout();
@@ -203,7 +206,7 @@
             // 
             // menuStripMain_MSV
             // 
-            menuStripMain_MSV.Items.AddRange(new ToolStripItem[] { menuItemFile_MSV });
+            menuStripMain_MSV.Items.AddRange(new ToolStripItem[] { menuItemFile_MSV, menuItemHelp_MSV });
             menuStripMain_MSV.Location = new Point(0, 0);
             menuStripMain_MSV.Name = "menuStripMain_MSV";
             menuStripMain_MSV.Size = new Size(800, 24);
@@ -220,23 +223,44 @@
             // menuItemLoadBooks_MSV
             // 
             menuItemLoadBooks_MSV.Name = "menuItemLoadBooks_MSV";
-            menuItemLoadBooks_MSV.Size = new Size(180, 22);
+            menuItemLoadBooks_MSV.Size = new Size(156, 22);
             menuItemLoadBooks_MSV.Text = "Загрузить CSV";
             menuItemLoadBooks_MSV.Click += menuItemLoadBooks_MSV_Click;
             // 
             // menuItemSaveBooks_MSV
             // 
             menuItemSaveBooks_MSV.Name = "menuItemSaveBooks_MSV";
-            menuItemSaveBooks_MSV.Size = new Size(180, 22);
+            menuItemSaveBooks_MSV.Size = new Size(156, 22);
             menuItemSaveBooks_MSV.Text = "Сохранить CSV";
             menuItemSaveBooks_MSV.Click += menuItemSaveBooks_MSV_Click;
             // 
             // menuItemExit_MSV
             // 
             menuItemExit_MSV.Name = "menuItemExit_MSV";
-            menuItemExit_MSV.Size = new Size(180, 22);
+            menuItemExit_MSV.Size = new Size(156, 22);
             menuItemExit_MSV.Text = "Выход";
             menuItemExit_MSV.Click += menuItemExit_MSV_Click;
+            // 
+            // menuItemHelp_MSV
+            // 
+            menuItemHelp_MSV.DropDownItems.AddRange(new ToolStripItem[] { menuItemAbout_MSV, menuItemUserGuide_MSV });
+            menuItemHelp_MSV.Name = "menuItemHelp_MSV";
+            menuItemHelp_MSV.Size = new Size(65, 20);
+            menuItemHelp_MSV.Text = "Справка";
+            // 
+            // menuItemAbout_MSV
+            // 
+            menuItemAbout_MSV.Name = "menuItemAbout_MSV";
+            menuItemAbout_MSV.Size = new Size(221, 22);
+            menuItemAbout_MSV.Text = "О программе";
+            menuItemAbout_MSV.Click += menuItemAbout_MSV_Click;
+            // 
+            // menuItemUserGuide_MSV
+            // 
+            menuItemUserGuide_MSV.Name = "menuItemUserGuide_MSV";
+            menuItemUserGuide_MSV.Size = new Size(221, 22);
+            menuItemUserGuide_MSV.Text = "Руководство пользователя";
+            menuItemUserGuide_MSV.Click += menuItemUserGuide_MSV_Click;
             // 
             // formMain_MSV
             // 
@@ -289,5 +313,8 @@
         private ToolStripMenuItem menuItemLoadBooks_MSV;
         private ToolStripMenuItem menuItemSaveBooks_MSV;
         private ToolStripMenuItem menuItemExit_MSV;
+        private ToolStripMenuItem menuItemHelp_MSV;
+        private ToolStripMenuItem menuItemAbout_MSV;
+        private ToolStripMenuItem menuItemUserGuide_MSV;
     }
 }

@@ -89,5 +89,16 @@ namespace Project.V4
         {
             buttonSaveBooks_MSV_Click(sender, e);
         }
+
+
+        private void menuItemAbout_MSV_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Приложение «Библиотека». Каталог книг с поиском и хранением данных в CSV.", "О программе");
+        }
+
+        private void menuItemUserGuide_MSV_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Введите название, автора и год книги, затем нажмите «Добавить». Для поиска введите часть названия. Используйте меню «Файл» для загрузки и сохранения CSV.", "Руководство пользователя");
+        }
     }
 }

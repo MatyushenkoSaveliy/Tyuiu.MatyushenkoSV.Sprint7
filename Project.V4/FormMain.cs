@@ -47,7 +47,7 @@ namespace Project.V4
         {
             if (openFileDialogBooks_MSV.ShowDialog() == DialogResult.OK)
             {
-                string[] books = System.IO.File.ReadAllLines(openFileDialogBooks_MSV.FileName,System.Text.Encoding.UTF8);
+                string[] books = System.IO.File.ReadAllLines(openFileDialogBooks_MSV.FileName, System.Text.Encoding.UTF8);
                 dataGridViewBooks_MSV.Rows.Clear();
                 for (int i = 0; i < books.Length; i++)
                 {
@@ -55,6 +55,19 @@ namespace Project.V4
                     dataGridViewBooks_MSV.Rows.Add(parts[0], parts[1], parts[2]);
                 }
             }
-        }       
+        }
+
+        private void textBoxSearch_MSV_TextChanged(object sender, EventArgs e)
+        {
+            string searchText = textBoxSearch_MSV.Text.ToLower();
+            foreach (DataGridViewRow row in dataGridViewBooks_MSV.Rows)
+            {
+                if (!row.IsNewRow)
+                {
+                    string title = System.Convert.ToString(row.Cells[0].Value).ToLower();
+                    row.Visible = title.Contains(searchText);
+                }
+            }
+        }
     }
 }

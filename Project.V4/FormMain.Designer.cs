@@ -44,6 +44,8 @@
             saveFileDialogBooks_MSV = new SaveFileDialog();
             buttonLoadBooks_MSV = new Button();
             openFileDialogBooks_MSV = new OpenFileDialog();
+            textBoxSearch_MSV = new TextBox();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             SuspendLayout();
@@ -52,7 +54,7 @@
             // 
             dataGridViewBooks_MSV.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewBooks_MSV.Columns.AddRange(new DataGridViewColumn[] { columnTitle_MSV, columnAuthor_MSV, columnYear_MSV });
-            dataGridViewBooks_MSV.Location = new Point(18, 179);
+            dataGridViewBooks_MSV.Location = new Point(18, 206);
             dataGridViewBooks_MSV.Name = "dataGridViewBooks_MSV";
             dataGridViewBooks_MSV.Size = new Size(349, 232);
             dataGridViewBooks_MSV.TabIndex = 0;
@@ -175,11 +177,30 @@
             // 
             openFileDialogBooks_MSV.FileName = "openFileDialog1";
             // 
+            // textBoxSearch_MSV
+            // 
+            textBoxSearch_MSV.Location = new Point(18, 177);
+            textBoxSearch_MSV.Name = "textBoxSearch_MSV";
+            textBoxSearch_MSV.Size = new Size(116, 23);
+            textBoxSearch_MSV.TabIndex = 10;
+            textBoxSearch_MSV.TextChanged += textBoxSearch_MSV_TextChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(18, 159);
+            label1.Name = "label1";
+            label1.Size = new Size(116, 15);
+            label1.TabIndex = 11;
+            label1.Text = "Поиск по названию";
+            // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label1);
+            Controls.Add(textBoxSearch_MSV);
             Controls.Add(buttonLoadBooks_MSV);
             Controls.Add(buttonSaveBooks_MSV);
             Controls.Add(groupBox1);
@@ -190,6 +211,7 @@
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -212,5 +234,7 @@
         private SaveFileDialog saveFileDialogBooks_MSV;
         private Button buttonLoadBooks_MSV;
         private OpenFileDialog openFileDialogBooks_MSV;
+        private TextBox textBoxSearch_MSV;
+        private Label label1;
     }
 }

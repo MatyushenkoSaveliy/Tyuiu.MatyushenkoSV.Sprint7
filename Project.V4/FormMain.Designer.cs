@@ -59,6 +59,7 @@
             toolStripButtonLoadBooks_MSV = new ToolStripButton();
             toolStripButtonSaveBooks_MSV = new ToolStripButton();
             buttonStatistics_MSV = new Button();
+            panelChart_MSV = new Panel();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             menuStripMain_MSV.SuspendLayout();
@@ -309,11 +310,20 @@
             buttonStatistics_MSV.UseVisualStyleBackColor = true;
             buttonStatistics_MSV.Click += buttonStatistics_MSV_Click;
             // 
+            // panelChart_MSV
+            // 
+            panelChart_MSV.Location = new Point(388, 358);
+            panelChart_MSV.Name = "panelChart_MSV";
+            panelChart_MSV.Size = new Size(400, 250);
+            panelChart_MSV.TabIndex = 15;
+            panelChart_MSV.Paint += panelChart_MSV_Paint;
+            // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 620);
+            Controls.Add(panelChart_MSV);
             Controls.Add(buttonStatistics_MSV);
             Controls.Add(toolStripMain_MSV);
             Controls.Add(label1);
@@ -371,5 +381,6 @@
         private ToolStripButton toolStripButtonLoadBooks_MSV;
         private ToolStripButton toolStripButtonSaveBooks_MSV;
         private Button buttonStatistics_MSV;
+        private Panel panelChart_MSV;
     }
 }

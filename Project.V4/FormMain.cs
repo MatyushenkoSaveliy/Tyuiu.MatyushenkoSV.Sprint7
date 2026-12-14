@@ -47,13 +47,19 @@ namespace Project.V4
         {
             if (openFileDialogBooks_MSV.ShowDialog() == DialogResult.OK)
             {
-                string[] books = System.IO.File.ReadAllLines(openFileDialogBooks_MSV.FileName, System.Text.Encoding.UTF8);
+                string[] books = System.IO.File.ReadAllLines(
+                    openFileDialogBooks_MSV.FileName,
+                    System.Text.Encoding.UTF8);
+
                 dataGridViewBooks_MSV.Rows.Clear();
+
                 for (int i = 0; i < books.Length; i++)
                 {
                     string[] parts = books[i].Split(';');
                     dataGridViewBooks_MSV.Rows.Add(parts[0], parts[1], parts[2]);
                 }
+
+                panelChart_MSV.Invalidate();
             }
         }
 
@@ -148,6 +154,90 @@ namespace Project.V4
 
             MessageBox.Show(
                 "Количество книг: " + count + "\nСумма годов издания: " + sum + "\nСредний год издания: " + average + "\nСамый ранний год: " + minYear + "\nСамый поздний год: " + maxYear, "Статистика");
+        }
+
+
+
+
+
+        private void panelChart_MSV_Paint(object sender, PaintEventArgs e)
+        {
+            int count = dataGridViewBooks_MSV.Rows.Count - 1;
+            Graphics graphics = e.Graphics;
+
+            graphics.DrawString("Книги по годам", Font, Brushes.Black, 10, 5);
+            graphics.DrawString("Всего книг: " + count, Font, Brushes.Black, 10, 25);
+
+            if (count == 0)
+            {
+                graphics.DrawString("Добавьте книги", Font, Brushes.Gray, 10, 60);
+                return;
+            }
+
+            int[] years = new int[count];
+            int[] bookCounts = new int[count];
+            int uniqueCount = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                int year = Convert.ToInt32(dataGridViewBooks_MSV.Rows[i].Cells[2].Value);
+                int index = -1;
+
+                for (int j = 0; j < uniqueCount; j++)
+                {
+                    if (years[j] == year)
+                        index = j;
+                }
+
+                if (index == -1)
+                {
+                    years[uniqueCount] = year;
+                    bookCounts[uniqueCount] = 1;
+                    uniqueCount++;
+                }
+                else
+                {
+                    bookCounts[index]++;
+                }
+            }
+
+            int maxCount = bookCounts[0];
+
+            for (int i = 0; i < uniqueCount - 1; i++)
+            {
+                for (int j = i + 1; j < uniqueCount; j++)
+                {
+                    if (years[i] > years[j])
+                    {
+                        int tempYear = years[i];
+                        years[i] = years[j];
+                        years[j] = tempYear;
+
+                        int tempCount = bookCounts[i];
+                        bookCounts[i] = bookCounts[j];
+                        bookCounts[j] = tempCount;
+                    }
+                }
+            }
+
+            for (int i = 1; i < uniqueCount; i++)
+            {
+                if (bookCounts[i] > maxCount)
+                    maxCount = bookCounts[i];
+            }
+
+            int rowHeight = 180 / uniqueCount;
+            int maxBarWidth = panelChart_MSV.Width - 130;
+
+            for (int i = 0; i < uniqueCount; i++)
+            {
+                int y = 60 + i * rowHeight;
+                int barWidth = maxBarWidth * bookCounts[i] / maxCount;
+
+                graphics.DrawString(years[i].ToString(), Font, Brushes.Black, 10, y);
+                graphics.FillRectangle(Brushes.Teal, 65, y, barWidth, 18);
+                graphics.DrawString(bookCounts[i].ToString(), Font, Brushes.Black, 70 + barWidth, y);
+            }
         }
     }
 }

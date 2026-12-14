@@ -100,5 +100,17 @@ namespace Project.V4
         {
             MessageBox.Show("Введите название, автора и год книги, затем нажмите «Добавить». Для поиска введите часть названия. Используйте меню «Файл» для загрузки и сохранения CSV.", "Руководство пользователя");
         }
+
+
+
+        private void toolStripButtonLoadBooks_MSV_Click(object sender, EventArgs e)
+        {
+            buttonLoadBooks_MSV_Click(sender, e);
+        }
+
+        private void toolStripButtonSaveBooks_MSV_Click(object sender, EventArgs e)
+        {
+            buttonSaveBooks_MSV_Click(sender, e);
+        }
     }
 }

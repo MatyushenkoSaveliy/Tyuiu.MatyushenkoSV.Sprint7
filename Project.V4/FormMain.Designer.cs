@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(formMain_MSV));
             dataGridViewBooks_MSV = new DataGridView();
             columnTitle_MSV = new DataGridViewTextBoxColumn();
             columnAuthor_MSV = new DataGridViewTextBoxColumn();
@@ -54,9 +55,13 @@
             menuItemHelp_MSV = new ToolStripMenuItem();
             menuItemAbout_MSV = new ToolStripMenuItem();
             menuItemUserGuide_MSV = new ToolStripMenuItem();
+            toolStripMain_MSV = new ToolStrip();
+            toolStripButtonLoadBooks_MSV = new ToolStripButton();
+            toolStripButtonSaveBooks_MSV = new ToolStripButton();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             menuStripMain_MSV.SuspendLayout();
+            toolStripMain_MSV.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewBooks_MSV
@@ -262,11 +267,43 @@
             menuItemUserGuide_MSV.Text = "Руководство пользователя";
             menuItemUserGuide_MSV.Click += menuItemUserGuide_MSV_Click;
             // 
+            // toolStripMain_MSV
+            // 
+            toolStripMain_MSV.Items.AddRange(new ToolStripItem[] { toolStripButtonLoadBooks_MSV, toolStripButtonSaveBooks_MSV });
+            toolStripMain_MSV.Location = new Point(0, 24);
+            toolStripMain_MSV.Name = "toolStripMain_MSV";
+            toolStripMain_MSV.Size = new Size(800, 25);
+            toolStripMain_MSV.TabIndex = 13;
+            toolStripMain_MSV.Text = "toolStrip1";
+            // 
+            // toolStripButtonLoadBooks_MSV
+            // 
+            toolStripButtonLoadBooks_MSV.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonLoadBooks_MSV.Image = (Image)resources.GetObject("toolStripButtonLoadBooks_MSV.Image");
+            toolStripButtonLoadBooks_MSV.ImageTransparentColor = Color.Magenta;
+            toolStripButtonLoadBooks_MSV.Name = "toolStripButtonLoadBooks_MSV";
+            toolStripButtonLoadBooks_MSV.Size = new Size(65, 22);
+            toolStripButtonLoadBooks_MSV.Text = "Загрузить";
+            toolStripButtonLoadBooks_MSV.ToolTipText = "Загрузить книги из CSV-файла";
+            toolStripButtonLoadBooks_MSV.Click += toolStripButtonLoadBooks_MSV_Click;
+            // 
+            // toolStripButtonSaveBooks_MSV
+            // 
+            toolStripButtonSaveBooks_MSV.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButtonSaveBooks_MSV.Image = (Image)resources.GetObject("toolStripButtonSaveBooks_MSV.Image");
+            toolStripButtonSaveBooks_MSV.ImageTransparentColor = Color.Magenta;
+            toolStripButtonSaveBooks_MSV.Name = "toolStripButtonSaveBooks_MSV";
+            toolStripButtonSaveBooks_MSV.Size = new Size(69, 22);
+            toolStripButtonSaveBooks_MSV.Text = "Сохранить";
+            toolStripButtonSaveBooks_MSV.ToolTipText = "Сохранить книги в CSV-файл";
+            toolStripButtonSaveBooks_MSV.Click += toolStripButtonSaveBooks_MSV_Click;
+            // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 620);
+            Controls.Add(toolStripMain_MSV);
             Controls.Add(label1);
             Controls.Add(textBoxSearch_MSV);
             Controls.Add(buttonLoadBooks_MSV);
@@ -282,6 +319,8 @@
             groupBox1.PerformLayout();
             menuStripMain_MSV.ResumeLayout(false);
             menuStripMain_MSV.PerformLayout();
+            toolStripMain_MSV.ResumeLayout(false);
+            toolStripMain_MSV.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -316,5 +355,8 @@
         private ToolStripMenuItem menuItemHelp_MSV;
         private ToolStripMenuItem menuItemAbout_MSV;
         private ToolStripMenuItem menuItemUserGuide_MSV;
+        private ToolStrip toolStripMain_MSV;
+        private ToolStripButton toolStripButtonLoadBooks_MSV;
+        private ToolStripButton toolStripButtonSaveBooks_MSV;
     }
 }

@@ -103,6 +103,7 @@ namespace Project.V4
 
 
 
+
         private void toolStripButtonLoadBooks_MSV_Click(object sender, EventArgs e)
         {
             buttonLoadBooks_MSV_Click(sender, e);
@@ -111,6 +112,42 @@ namespace Project.V4
         private void toolStripButtonSaveBooks_MSV_Click(object sender, EventArgs e)
         {
             buttonSaveBooks_MSV_Click(sender, e);
+        }
+
+
+
+
+        private void buttonStatistics_MSV_Click(object sender, EventArgs e)
+        {
+            int count = dataGridViewBooks_MSV.Rows.Count - 1;
+
+            if (count == 0)
+            {
+                MessageBox.Show("В таблице пока нет книг.", "Статистика");
+                return;
+            }
+
+            int sum = 0;
+            int minYear = Convert.ToInt32(dataGridViewBooks_MSV.Rows[0].Cells[2].Value);
+            int maxYear = minYear;
+
+            for (int i = 0; i < count; i++)
+            {
+                int year = Convert.ToInt32(dataGridViewBooks_MSV.Rows[i].Cells[2].Value);
+
+                sum += year;
+
+                if (year < minYear)
+                    minYear = year;
+
+                if (year > maxYear)
+                    maxYear = year;
+            }
+
+            double average = (double)sum / count;
+
+            MessageBox.Show(
+                "Количество книг: " + count + "\nСумма годов издания: " + sum + "\nСредний год издания: " + average + "\nСамый ранний год: " + minYear + "\nСамый поздний год: " + maxYear, "Статистика");
         }
     }
 }

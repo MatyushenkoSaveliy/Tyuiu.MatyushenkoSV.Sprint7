@@ -58,6 +58,7 @@
             toolStripMain_MSV = new ToolStrip();
             toolStripButtonLoadBooks_MSV = new ToolStripButton();
             toolStripButtonSaveBooks_MSV = new ToolStripButton();
+            buttonStatistics_MSV = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             menuStripMain_MSV.SuspendLayout();
@@ -298,11 +299,22 @@
             toolStripButtonSaveBooks_MSV.ToolTipText = "Сохранить книги в CSV-файл";
             toolStripButtonSaveBooks_MSV.Click += toolStripButtonSaveBooks_MSV_Click;
             // 
+            // buttonStatistics_MSV
+            // 
+            buttonStatistics_MSV.Location = new Point(501, 187);
+            buttonStatistics_MSV.Name = "buttonStatistics_MSV";
+            buttonStatistics_MSV.Size = new Size(75, 23);
+            buttonStatistics_MSV.TabIndex = 14;
+            buttonStatistics_MSV.Text = "Статистика";
+            buttonStatistics_MSV.UseVisualStyleBackColor = true;
+            buttonStatistics_MSV.Click += buttonStatistics_MSV_Click;
+            // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 620);
+            Controls.Add(buttonStatistics_MSV);
             Controls.Add(toolStripMain_MSV);
             Controls.Add(label1);
             Controls.Add(textBoxSearch_MSV);
@@ -358,5 +370,6 @@
         private ToolStrip toolStripMain_MSV;
         private ToolStripButton toolStripButtonLoadBooks_MSV;
         private ToolStripButton toolStripButtonSaveBooks_MSV;
+        private Button buttonStatistics_MSV;
     }
 }

@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(formMain_MSV));
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             dataGridViewBooks_MSV = new DataGridView();
             columnTitle_MSV = new DataGridViewTextBoxColumn();
             columnAuthor_MSV = new DataGridViewTextBoxColumn();
@@ -60,10 +63,12 @@
             toolStripButtonSaveBooks_MSV = new ToolStripButton();
             buttonStatistics_MSV = new Button();
             panelChart_MSV = new Panel();
+            chartBooks_MSV = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_MSV).BeginInit();
             groupBox1.SuspendLayout();
             menuStripMain_MSV.SuspendLayout();
             toolStripMain_MSV.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chartBooks_MSV).BeginInit();
             SuspendLayout();
             // 
             // dataGridViewBooks_MSV
@@ -302,7 +307,7 @@
             // 
             // buttonStatistics_MSV
             // 
-            buttonStatistics_MSV.Location = new Point(501, 187);
+            buttonStatistics_MSV.Location = new Point(302, 116);
             buttonStatistics_MSV.Name = "buttonStatistics_MSV";
             buttonStatistics_MSV.Size = new Size(75, 23);
             buttonStatistics_MSV.TabIndex = 14;
@@ -316,13 +321,29 @@
             panelChart_MSV.Name = "panelChart_MSV";
             panelChart_MSV.Size = new Size(400, 250);
             panelChart_MSV.TabIndex = 15;
-            panelChart_MSV.Paint += panelChart_MSV_Paint;
+            // 
+            // chartBooks_MSV
+            // 
+            chartArea1.Name = "ChartArea1";
+            chartBooks_MSV.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            chartBooks_MSV.Legends.Add(legend1);
+            chartBooks_MSV.Location = new Point(388, 358);
+            chartBooks_MSV.Name = "chartBooks_MSV";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            chartBooks_MSV.Series.Add(series1);
+            chartBooks_MSV.Size = new Size(400, 250);
+            chartBooks_MSV.TabIndex = 16;
+            chartBooks_MSV.Text = "chart1";
             // 
             // formMain_MSV
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 620);
+            Controls.Add(chartBooks_MSV);
             Controls.Add(panelChart_MSV);
             Controls.Add(buttonStatistics_MSV);
             Controls.Add(toolStripMain_MSV);
@@ -343,6 +364,7 @@
             menuStripMain_MSV.PerformLayout();
             toolStripMain_MSV.ResumeLayout(false);
             toolStripMain_MSV.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chartBooks_MSV).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -382,5 +404,6 @@
         private ToolStripButton toolStripButtonSaveBooks_MSV;
         private Button buttonStatistics_MSV;
         private Panel panelChart_MSV;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartBooks_MSV;
     }
 }

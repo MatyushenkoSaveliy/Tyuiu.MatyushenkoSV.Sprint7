@@ -2,10 +2,53 @@ namespace Project.V4
 {
     public partial class formMain_MSV : Form
     {
-        public formMain_MSV()
+       public formMain_MSV()
         {
             InitializeComponent();
+            UpdateBooksChart();
         }
+
+
+        private void UpdateBooksChart()
+        {
+            chartBooks_MSV.Series.Clear();
+            chartBooks_MSV.Legends.Clear();
+            chartBooks_MSV.Titles.Clear();
+            chartBooks_MSV.Titles.Add("Книги по годам");
+
+            var series = chartBooks_MSV.Series.Add("Книги");
+            series.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Bar;
+            series.IsXValueIndexed = true;
+            series.Color = System.Drawing.Color.Teal;
+
+            int count = dataGridViewBooks_MSV.Rows.Count - 1;
+
+            for (int i = 0; i < count; i++)
+            {
+                int year = Convert.ToInt32(dataGridViewBooks_MSV.Rows[i].Cells[2].Value);
+                bool found = false;
+                int books = 0;
+
+                for (int j = 0; j < i; j++)
+                {
+                    if (Convert.ToInt32(dataGridViewBooks_MSV.Rows[j].Cells[2].Value) == year)
+                        found = true;
+                }
+
+                if (found)
+                    continue;
+
+                for (int j = 0; j < count; j++)
+                {
+                    if (Convert.ToInt32(dataGridViewBooks_MSV.Rows[j].Cells[2].Value) == year)
+                        books++;
+                }
+
+                int point = series.Points.AddY(books);
+                series.Points[point].AxisLabel = year.ToString();
+            }
+        }
+
 
         private void dataGridViewBooks_MSV_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -25,6 +68,8 @@ namespace Project.V4
         private void buttonAddBook_MSV_Click(object sender, EventArgs e)
         {
             dataGridViewBooks_MSV.Rows.Add(textBoxTitle_MSV.Text, textBoxAuthor_MSV.Text, textBoxYear_MSV.Text);
+
+            UpdateBooksChart();
         }
 
         private void buttonSaveBooks_MSV_Click(object sender, EventArgs e)
@@ -59,7 +104,7 @@ namespace Project.V4
                     dataGridViewBooks_MSV.Rows.Add(parts[0], parts[1], parts[2]);
                 }
 
-                panelChart_MSV.Invalidate();
+                UpdateBooksChart();
             }
         }
 
@@ -154,90 +199,6 @@ namespace Project.V4
 
             MessageBox.Show(
                 "Количество книг: " + count + "\nСумма годов издания: " + sum + "\nСредний год издания: " + average + "\nСамый ранний год: " + minYear + "\nСамый поздний год: " + maxYear, "Статистика");
-        }
-
-
-
-
-
-        private void panelChart_MSV_Paint(object sender, PaintEventArgs e)
-        {
-            int count = dataGridViewBooks_MSV.Rows.Count - 1;
-            Graphics graphics = e.Graphics;
-
-            graphics.DrawString("Книги по годам", Font, Brushes.Black, 10, 5);
-            graphics.DrawString("Всего книг: " + count, Font, Brushes.Black, 10, 25);
-
-            if (count == 0)
-            {
-                graphics.DrawString("Добавьте книги", Font, Brushes.Gray, 10, 60);
-                return;
-            }
-
-            int[] years = new int[count];
-            int[] bookCounts = new int[count];
-            int uniqueCount = 0;
-
-            for (int i = 0; i < count; i++)
-            {
-                int year = Convert.ToInt32(dataGridViewBooks_MSV.Rows[i].Cells[2].Value);
-                int index = -1;
-
-                for (int j = 0; j < uniqueCount; j++)
-                {
-                    if (years[j] == year)
-                        index = j;
-                }
-
-                if (index == -1)
-                {
-                    years[uniqueCount] = year;
-                    bookCounts[uniqueCount] = 1;
-                    uniqueCount++;
-                }
-                else
-                {
-                    bookCounts[index]++;
-                }
-            }
-
-            int maxCount = bookCounts[0];
-
-            for (int i = 0; i < uniqueCount - 1; i++)
-            {
-                for (int j = i + 1; j < uniqueCount; j++)
-                {
-                    if (years[i] > years[j])
-                    {
-                        int tempYear = years[i];
-                        years[i] = years[j];
-                        years[j] = tempYear;
-
-                        int tempCount = bookCounts[i];
-                        bookCounts[i] = bookCounts[j];
-                        bookCounts[j] = tempCount;
-                    }
-                }
-            }
-
-            for (int i = 1; i < uniqueCount; i++)
-            {
-                if (bookCounts[i] > maxCount)
-                    maxCount = bookCounts[i];
-            }
-
-            int rowHeight = 180 / uniqueCount;
-            int maxBarWidth = panelChart_MSV.Width - 130;
-
-            for (int i = 0; i < uniqueCount; i++)
-            {
-                int y = 60 + i * rowHeight;
-                int barWidth = maxBarWidth * bookCounts[i] / maxCount;
-
-                graphics.DrawString(years[i].ToString(), Font, Brushes.Black, 10, y);
-                graphics.FillRectangle(Brushes.Teal, 65, y, barWidth, 18);
-                graphics.DrawString(bookCounts[i].ToString(), Font, Brushes.Black, 70 + barWidth, y);
-            }
         }
     }
 }

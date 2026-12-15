@@ -19,7 +19,7 @@ namespace Project.V4
             var series = chartBooks_MSV.Series.Add("Книги");
             series.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Bar;
             series.IsXValueIndexed = true;
-            series.Color = System.Drawing.Color.Teal;
+            series.Color = System.Drawing.Color.SteelBlue;
 
             int count = dataGridViewBooks_MSV.Rows.Count - 1;
 
@@ -178,7 +178,7 @@ namespace Project.V4
                 return;
             }
 
-            int sum = 0;
+            int[] years = new int[count];
             int minYear = Convert.ToInt32(dataGridViewBooks_MSV.Rows[0].Cells[2].Value);
             int maxYear = minYear;
 
@@ -186,7 +186,7 @@ namespace Project.V4
             {
                 int year = Convert.ToInt32(dataGridViewBooks_MSV.Rows[i].Cells[2].Value);
 
-                sum += year;
+                years[i] = year;
 
                 if (year < minYear)
                     minYear = year;
@@ -194,6 +194,9 @@ namespace Project.V4
                 if (year > maxYear)
                     maxYear = year;
             }
+
+            Project.V4.Lib.DataService service = new Project.V4.Lib.DataService();
+            int sum = service.SumYears(years);
 
             double average = (double)sum / count;
 

@@ -15,5 +15,15 @@ namespace Project.V4.Test
 
             Assert.AreEqual(3, result);
         }
+        [TestMethod]
+        public void SumYearsTest()
+        {
+            int[] years = { 2000, 2010, 2020 };
+
+            DataService service = new DataService();
+            int result = service.SumYears(years);
+
+            Assert.AreEqual(6030, result);
+        }
     }
 }

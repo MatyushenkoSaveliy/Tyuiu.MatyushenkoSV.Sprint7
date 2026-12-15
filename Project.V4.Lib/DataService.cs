@@ -6,5 +6,17 @@
         {
             return books.Length;
         }
+
+        public int SumYears(int[] years)
+        {
+            int sum = 0;
+
+            for (int i = 0; i < years.Length; i++)
+            {
+                sum += years[i];
+            }
+
+            return sum;
+        }
     }
 }
